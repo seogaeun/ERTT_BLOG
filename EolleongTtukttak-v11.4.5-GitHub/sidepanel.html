@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>얼렁뚝딱</title><link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <nav class="mode-tabs" aria-label="모드 선택">
+    <button class="mode active" data-mode="upload">업로드모드</button>
+    <button class="mode" data-mode="editor">에디터모드</button>
+  </nav>
+
+  <main>
+    <section id="uploadMode" class="mode-panel">
+      <div class="section-head"><div><span class="eyebrow">COLLECT</span><h2>수집짤</h2></div><span class="count" id="memeCount">0개</span></div>
+      <div class="collect-box">
+        <label for="instagramUrl">인스타그램 게시물 링크</label>
+        <div class="url-row"><input id="instagramUrl" type="url" placeholder="https://www.instagram.com/p/.../"><button id="collectBtn" class="primary">수집</button></div>
+        <p class="hint">최대 20장까지 확인합니다. <br>접근이 제한된 게시물은 수집되지 않을 수 있어요.</p>
+      </div>
+      <div id="uploadStatus" class="status" aria-live="polite">인스타그램 게시물 링크를 붙여넣어 수집하세요.</div>
+      <div class="section-head space-top"><div><span class="eyebrow">PHOTO LOG</span><h2>사진로그 가져오기</h2></div></div>
+      <label class="folder-drop" for="photoFolder"><span class="folder-icon">▧</span><b>사진 폴더 선택</b><small>원본 사진을 그대로 저장합니다. HEIC는 미리보기와 복사 시에만 화면용으로 변환합니다.</small></label>
+      <input id="photoFolder" type="file" accept="image/*" webkitdirectory directory multiple hidden>
+      <div class="storage-info"><b>저장 위치</b><span>Chrome 확장 프로그램 로컬 저장소 (IndexedDB)</span><small>사진과 짤은 이 Mac의 Chrome 프로필 안에 저장됩니다. 
+        <br>브라우저에서 임의의 실제 폴더 경로를 공개하지 않으므로 경로 대신 저장소 위치를 표시합니다.</small></div>
+      <div class="section-head space-top"><div><span class="eyebrow">LIBRARY</span><h2>최근 수집</h2></div><button id="undoMemeBtn" class="undo-btn">↶ 되돌리기</button></div>
+      <div id="uploadRecent" class="thumb-grid"></div>
+    </section>
+
+    <section id="editorMode" class="mode-panel hidden">
+      
+      <div class="photo-area">
+        <div class="section-head"><div><span class="eyebrow">YOUR PHOTOS</span><h2>사진로그</h2></div><div class="head-actions"><span id="photoCount" class="count">0개</span><button id="undoPhotoBtn" class="undo-btn">↶ 되돌리기</button></div></div>
+        <div id="photoGroups" class="photo-scroll"><div class="empty">업로드모드에서 사진 폴더를 가져오세요.</div></div>
+      </div>
+      <div class="meme-area">
+        <div class="section-head"><div><span class="eyebrow">MEME FINDER</span><h2>상황에 맞는 짤</h2></div><span class="count" id="suggestCount">0개</span></div>
+        <div class="context-preview" id="contextPreview">네이버 블로그에 $과 함께 띄어쓰기 없이 입력하면 짤이 검색됩니다</div>
+        <div class="subtabs">
+          <button class="subtab active" data-source="google">$ 실시간 검색 <kbd>⌥⇧G</kbd></button>
+          <button class="subtab" data-source="saved">수집짤 <kbd>⌥⇧S</kbd></button>
+          <button id="memeStyleBtn" class="gear-btn" title="검색 짤 스타일 설정" aria-label="검색 짤 스타일 설정">⚙</button>
+        </div>
+        <div id="memeStylePanel" class="style-panel hidden">
+          <label for="memeStyleInput">검색할 짤 스타일 / 캐릭터</label>
+          <div class="style-row"><input id="memeStyleInput" type="text" placeholder="예: 가나디"><button id="saveMemeStyleBtn" class="primary">저장</button></div>
+          <small>예: 가나디 설정 후 $여행 입력 → 여행 가나디 짤</small>
+        </div>
+        <div id="memeResults" class="meme-scroll"><div class="empty">문장 앞에 $를 붙여 검색어를 입력해 보세요.</div></div>
+      </div>
+      <div class="paste-note">
+        이미지 클릭 또는 ⌥⇧Q/W/E/R/T/Y/U/I로 복사합니다.
+        <br>탭 이동: ⌥⇧G 실시간 검색 · ⌥⇧S 수집짤.
+        <br>복사 후 ⌘V 하세요.
+      </div>
+
+      <footer class="brand-footer">
+        <a href="https://github.com/seogaeun"
+          target="_blank"
+          rel="noopener noreferrer">
+          made by Gadol;) ↗
+        </a>
+      </footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="vendor/libheif.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
